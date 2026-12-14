@@ -38,6 +38,7 @@ import Distributions:
     Univariate,
     Multivariate,
     Matrixvariate,
+    ArrayLikeVariate,
     variate_form,
     value_support,
     component,
@@ -67,6 +68,7 @@ export failprob,
     Univariate,
     Multivariate,
     Matrixvariate,
+    ArrayLikeVariate,
     variate_form,
     value_support,
     component,
@@ -96,6 +98,7 @@ include("densities/samplelist.jl")
 include("densities/mixture.jl")
 include("densities/factorizedjoint.jl")
 include("densities/contingency.jl")
+include("densities/scalar_gaussian_array.jl")
 include("algebra/arrowheadmatrix.jl")
 include("algebra/matrixwithcahcedinverse.jl")
 
