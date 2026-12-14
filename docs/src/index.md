@@ -29,6 +29,7 @@ BayesBase.SampleList
 BayesBase.FactorizedJoint
 BayesBase.MixtureDistribution
 BayesBase.Contingency
+BayesBase.ScalarGaussianArray
 ```
 
 ## [Product API](@id library-prod)

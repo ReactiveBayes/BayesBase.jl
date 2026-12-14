@@ -162,6 +162,7 @@ end
 sampletype(::Type{Univariate}, distribution) = eltype(distribution)
 sampletype(::Type{Multivariate}, distribution) = Vector{eltype(distribution)}
 sampletype(::Type{Matrixvariate}, distribution) = Matrix{eltype(distribution)}
+sampletype(::Type{ArrayLikeVariate{N}}, distribution) where {N} = Array{eltype(distribution), N}
 
 # Exceptions
 sampletype(::Gamma{T}) where {T} = T
