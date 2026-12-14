@@ -60,16 +60,22 @@
         @test mean(ds) ≈ SVector(0.5f0, -0.5f0)
         @test var(ds) ≈ SVector(0.5f0, 0.25f0)
 
-        # Integer promotion
+        # Integer promotion & mismatched container types
         di = ScalarGaussianArray([1, 2], [2, 4])
         @test di isa ScalarGaussianArray{1, Float64}
         @test mean(di) ≈ [0.5, 0.5]
 
+        dmix = ScalarGaussianArray(SVector(1.0, 2.0), [2.0, 4.0])
+        @test dmix isa ScalarGaussianArray{1, Float64, Vector{Float64}}
+        @test mean(dmix) ≈ [0.5, 0.5]
+
         # Error checks
         @test_throws DimensionMismatch ScalarGaussianArray(zeros(2, 2), ones(2, 3))
+        @test_throws DimensionMismatch ScalarGaussianArray(zeros(Int, 2, 2), ones(Float64, 2, 3))
         @test_throws DimensionMismatch ScalarGaussianArray(mean = zeros(2), var = ones(3))
         @test_throws DomainError ScalarGaussianArray(mean = [0.0], var = [0.0])
         @test_throws DomainError ScalarGaussianArray(mean = [0.0], var = [-1.0])
+        @test_throws ArgumentError ScalarGaussianArray()
         @test_throws ArgumentError ScalarGaussianArray(mean = [0.0])
         @test_throws ArgumentError ScalarGaussianArray(weightedmean = [0.0])
         @test_throws ArgumentError ScalarGaussianArray(
@@ -164,8 +170,9 @@
         @test d32 ≈ convert_paramfloattype(Float32, d)
         @test !(d32 ≈ ScalarGaussianArray(mean = zeros(Float32, 2, 3, 4), var = ones(Float32, 2, 3, 4)))
 
-        # Sampling moments check
+        # Sampling moments check & rand! dimension check
         d_samp = ScalarGaussianArray(mean = [1.0 -2.0; 0.5 3.0], var = [0.25 1.0; 0.5 2.0])
+        @test_throws DimensionMismatch Distributions._rand!(rng, d_samp, zeros(2, 3))
         samples = [rand(rng, d_samp) for _ in 1:20_000]
         emp_mean = mean(samples)
         emp_var = mean((s .- emp_mean) .^ 2 for s in samples)
